@@ -26,6 +26,7 @@ export default function Sidebar() {
         { path: `/trip/${tripId}/voting`, label: "Voting", icon: "🗳️" },
         { path: `/trip/${tripId}/itinerary`, label: "AI Itinerary", icon: "🤖" },
         { path: `/trip/${tripId}/expenses`, label: "Expenses", icon: "💰" },
+        { path: `/trip/${tripId}/explore`, label: "Explore", icon: "🗺️" },
       ]
     : [];
 

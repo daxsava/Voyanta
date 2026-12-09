@@ -19,6 +19,7 @@ const membersRoutes = require("./routes/members");
 const wishlistUsersRoutes = require("./routes/wishlistUsers");
 const hotelsRoutes = require("./routes/hotels");
 const tripsRoutes = require("./routes/trips");
+const optimizeRoutes = require("./routes/optimize");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -39,6 +40,7 @@ app.use("/api/members", membersRoutes);
 app.use("/api/wishlist", wishlistUsersRoutes);
 app.use("/api/hotels", hotelsRoutes);
 app.use("/api/trips", tripsRoutes);
+app.use("/api/optimize", optimizeRoutes);
 
 // ── Health check ─────────────────────────────────────
 app.get("/api/health", (_req, res) => {

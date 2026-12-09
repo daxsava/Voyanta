@@ -178,6 +178,14 @@ export default function TripDashboardPage() {
             <p>Smart split among all trip members</p>
           </div>
         </Link>
+        <Link to={`/trip/${tripId}/explore`} className="feature-card" style={{ textDecoration: "none" }}>
+          <div className="feature-icon explore">🗺️</div>
+          <div className="feature-card-text">
+            <div className="feature-card-stat" style={{ color: "#06B6D4" }}>Live</div>
+            <h3>Explore & Weather</h3>
+            <p>Interactive map & live weather forecast</p>
+          </div>
+        </Link>
       </div>
 
       {/* AI Hotel Recommendations — Chat Style */}

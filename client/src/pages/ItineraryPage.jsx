@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
-import { generateItinerary, editItinerary } from "../services/api";
+import { generateItinerary, editItinerary, calculateRouteDistance, optimizeRoute } from "../services/api";
 import LoadingSpinner from "../components/LoadingSpinner";
 
 export default function ItineraryPage() {
@@ -14,6 +14,8 @@ export default function ItineraryPage() {
   const [editInput, setEditInput] = useState("");
   const [editing, setEditing] = useState(false);
   const [preferences, setPreferences] = useState("");
+  const [routeStats, setRouteStats] = useState({}); // { day1: { totalKm, segments, ... } }
+  const [optimizing, setOptimizing] = useState(null); // dayKey being optimized
 
   const storageKey = `voyanta_itinerary_${tripId}`;
 
@@ -144,6 +146,74 @@ export default function ItineraryPage() {
     }
   }
 
+  // Calculate route distances when itinerary changes
+  useEffect(() => {
+    if (!itinerary?.itinerary) return;
+    async function calcDistances() {
+      const stats = {};
+      for (const [dayKey, dayPlaces] of Object.entries(itinerary.itinerary)) {
+        if (dayPlaces.length < 2) continue;
+        try {
+          const result = await calculateRouteDistance(dayPlaces.map(p => ({
+            name: p.place,
+            place_id: p.place_id,
+            latitude: p.latitude || p.lat,
+            longitude: p.longitude || p.lng,
+          })));
+          stats[dayKey] = result;
+        } catch { /* ignore */ }
+      }
+      setRouteStats(stats);
+    }
+    calcDistances();
+  }, [itinerary]);
+
+  async function handleOptimizeDay(dayKey) {
+    if (!itinerary?.itinerary?.[dayKey]) return;
+    setOptimizing(dayKey);
+    try {
+      const dayPlaces = itinerary.itinerary[dayKey].map(p => ({
+        ...p,
+        name: p.place,
+      }));
+      const result = await optimizeRoute(dayPlaces);
+      const newItinerary = { ...itinerary };
+      newItinerary.itinerary = { ...newItinerary.itinerary };
+      newItinerary.itinerary[dayKey] = result.optimizedPlaces.map(p => ({
+        place: p.place || p.name,
+        place_id: p.place_id,
+        time_of_day: p.time_of_day,
+        duration_hours: p.duration_hours,
+        notes: p.notes,
+        is_hidden_gem: p.is_hidden_gem || false,
+      }));
+      setItinerary(newItinerary);
+      localStorage.setItem(storageKey, JSON.stringify(newItinerary));
+      await saveToSupabase(newItinerary.itinerary);
+
+      // Update stats
+      setRouteStats(prev => ({
+        ...prev,
+        [dayKey]: {
+          totalKm: result.totalKm,
+          totalEstimatedMinutes: result.totalEstimatedMinutes,
+          segments: result.segments,
+          originalTotalKm: result.originalTotalKm,
+          improvement: result.improvement,
+        }
+      }));
+
+      if (result.improvement > 0) {
+        alert(`✅ Route optimized! Saved ${result.improvement}% travel distance (${result.originalTotalKm} km → ${result.totalKm} km)`);
+      } else {
+        alert('✅ Route is already optimal!');
+      }
+    } catch (err) {
+      alert("Failed to optimize: " + (err.response?.data?.error || err.message));
+    }
+    setOptimizing(null);
+  }
+
   const timeOrder = { morning: 0, afternoon: 1, evening: 2, night: 3 };
 
   if (loading) return <LoadingSpinner message="Loading itinerary..." />;
@@ -241,27 +311,64 @@ export default function ItineraryPage() {
               return (
               <div key={dayKey} className="day-block">
                 <div className="day-header">
-                  📅 Day {dayKey.replace("day", "")}
-                  <span className="day-count">
-                    {placeCount} {placeCount === 1 ? "place" : "places"}
-                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    📅 Day {dayKey.replace("day", "")}
+                    <span className="day-count">
+                      {placeCount} {placeCount === 1 ? "place" : "places"}
+                    </span>
+                    {routeStats[dayKey] && (
+                      <span className="route-distance-badge">
+                        📏 {routeStats[dayKey].totalKm} km
+                        {routeStats[dayKey].totalEstimatedMinutes > 0 && (
+                          <> · 🕐 ~{routeStats[dayKey].totalEstimatedMinutes} min</>
+                        )}
+                      </span>
+                    )}
+                  </div>
+                  {placeCount >= 2 && (
+                    <button
+                      className="btn btn-sm route-optimize-btn"
+                      onClick={() => handleOptimizeDay(dayKey)}
+                      disabled={optimizing === dayKey}
+                    >
+                      {optimizing === dayKey ? "⏳ Optimizing..." : "🔄 Optimize Route"}
+                    </button>
+                  )}
                 </div>
+                {routeStats[dayKey]?.improvement > 0 && (
+                  <div className="day-alert green">✅ Route optimized — saved {routeStats[dayKey].improvement}% travel distance!</div>
+                )}
                 {alertText && (
                   <div className={`day-alert ${alertClass}`}>{alertText}</div>
                 )}
                 {places
                   .sort((a, b) => (timeOrder[a.time_of_day] || 0) - (timeOrder[b.time_of_day] || 0))
                   .map((p, idx) => (
-                  <div key={idx} className={`itinerary-item${p.is_hidden_gem ? ' itinerary-item--gem' : ''}`}>
-                    <span className="time-badge">{p.time_of_day}</span>
-                    <div className="itinerary-details">
-                      <h4>
-                        {p.place}
-                        {p.is_hidden_gem && <span className="gem-badge">💎 Hidden Gem</span>}
-                      </h4>
-                      {p.duration_hours && <p>⏱ {p.duration_hours} hours</p>}
-                      {p.notes && <p>💡 {p.notes}</p>}
+                  <div key={idx}>
+                    <div className={`itinerary-item${p.is_hidden_gem ? ' itinerary-item--gem' : ''}`}>
+                      <span className="time-badge">{p.time_of_day}</span>
+                      <div className="itinerary-details">
+                        <h4>
+                          {p.place}
+                          {p.is_hidden_gem && <span className="gem-badge">💎 Hidden Gem</span>}
+                        </h4>
+                        {p.duration_hours && <p>⏱ {p.duration_hours} hours</p>}
+                        {p.notes && <p>💡 {p.notes}</p>}
+                      </div>
                     </div>
+                    {/* Distance to next stop */}
+                    {routeStats[dayKey]?.segments?.[idx] && (
+                      <div className="route-segment-label">
+                        <span className="route-segment-line" />
+                        <span className="route-segment-info">
+                          📏 {routeStats[dayKey].segments[idx].distanceKm} km
+                          {routeStats[dayKey].segments[idx].estimatedMinutes > 0 && (
+                            <> · ~{routeStats[dayKey].segments[idx].estimatedMinutes} min</>
+                          )}
+                        </span>
+                        <span className="route-segment-line" />
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -45,3 +45,13 @@ export const updateTrip = (tripId, payload) =>
 export const deleteTrip = (tripId) =>
   api.delete(`/trips/${tripId}`).then((r) => r.data);
 
+/* ── Route Optimization ────────────────────── */
+export const optimizeRoute = (places) =>
+  api.post("/optimize", { places }).then((r) => r.data);
+
+export const calculateRouteDistance = (places) =>
+  api.post("/optimize/distance", { places }).then((r) => r.data);
+
+export const optimizeTripRoute = (tripId, itinerary) =>
+  api.post("/optimize/trip", { trip_id: tripId, itinerary }).then((r) => r.data);
+

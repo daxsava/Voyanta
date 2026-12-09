@@ -8,6 +8,7 @@ import WishlistPage from "./pages/WishlistPage";
 import VotingPage from "./pages/VotingPage";
 import ItineraryPage from "./pages/ItineraryPage";
 import ExpensePage from "./pages/ExpensePage";
+import ExplorePage from "./pages/ExplorePage";
 import LoadingSpinner from "./components/LoadingSpinner";
 
 function ProtectedRoute({ children }) {
@@ -35,6 +36,7 @@ export default function App() {
                     <Route path="/trip/:tripId/voting" element={<VotingPage />} />
                     <Route path="/trip/:tripId/itinerary" element={<ItineraryPage />} />
                     <Route path="/trip/:tripId/expenses" element={<ExpensePage />} />
+                    <Route path="/trip/:tripId/explore" element={<ExplorePage />} />
                   </Routes>
                 </main>
               </div>
