@@ -1,8 +1,30 @@
 import axios from "axios";
+import { supabase } from "./supabaseClient";
 
 const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 const api = axios.create({ baseURL: API_URL });
+
+// Attach the current Supabase access token to every request.
+// getSession() refreshes an expired token automatically.
+api.interceptors.request.use(async (config) => {
+  const { data } = await supabase.auth.getSession();
+  const token = data?.session?.access_token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// If the server rejects the token, sign out; AuthContext then redirects to /login.
+api.interceptors.response.use(
+  (res) => res,
+  async (error) => {
+    if (error.response?.status === 401) {
+      const { data } = await supabase.auth.getSession();
+      if (data?.session) await supabase.auth.signOut();
+    }
+    return Promise.reject(error);
+  }
+);
 
 /* ── Places ─────────────────────────────────── */
 export const fetchPlaces = (city, category) =>

@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
 import { useAuth } from "../context/AuthContext";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Icon from "../components/Icon";
+import { DESTINATION_LIST, getDestination } from "../data/destinations";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -22,13 +24,12 @@ export default function DashboardPage() {
   const [joinCode, setJoinCode] = useState("");
   const [joinError, setJoinError] = useState("");
 
-  useEffect(() => { loadTrips(); }, []);
+  useEffect(() => {
+    loadTrips();
+  }, []);
 
   async function loadTrips() {
-    const { data: memberRows } = await supabase
-      .from("trip_members")
-      .select("trip_id")
-      .eq("user_id", user.id);
+    const { data: memberRows } = await supabase.from("trip_members").select("trip_id").eq("user_id", user.id);
 
     if (memberRows?.length > 0) {
       const tripIds = memberRows.map((m) => m.trip_id);
@@ -57,7 +58,10 @@ export default function DashboardPage() {
       })
       .select()
       .single();
-    if (error) { alert(error.message); return; }
+    if (error) {
+      alert(error.message);
+      return;
+    }
 
     await supabase.from("trip_members").insert({
       trip_id: trip.id,
@@ -66,7 +70,10 @@ export default function DashboardPage() {
     });
 
     setShowCreate(false);
-    setTitle(""); setCity(""); setDays(3); setBudget("");
+    setTitle("");
+    setCity("");
+    setDays(3);
+    setBudget("");
     navigate(`/trip/${trip.id}`);
   }
 
@@ -79,7 +86,10 @@ export default function DashboardPage() {
       .eq("invite_code", joinCode.trim().toUpperCase())
       .single();
 
-    if (!trip) { setJoinError("Invalid invite code"); return; }
+    if (!trip) {
+      setJoinError("Invalid invite code");
+      return;
+    }
 
     await supabase.from("trip_members").insert({
       trip_id: trip.id,
@@ -94,77 +104,121 @@ export default function DashboardPage() {
 
   if (loading) return <LoadingSpinner message="Loading your trips..." />;
 
-  // City photo mapping — local images
-  const cityImages = {
-    udaipur: new URL("../images/udaipur.jpeg", import.meta.url).href,
-    jaipur: new URL("../images/jaipur.jpeg", import.meta.url).href,
-    goa: new URL("../images/goa.jpeg", import.meta.url).href,
-    manali: new URL("../images/manali.jpeg", import.meta.url).href,
-    kerala: new URL("../images/kerela.jpeg", import.meta.url).href,
-    kerela: new URL("../images/kerela.jpeg", import.meta.url).href,
-  };
-  const defaultImage = "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80";
+  const firstName = (user?.user_metadata?.full_name || "").split(" ")[0];
 
-  function getCityImage(city) {
-    if (!city) return defaultImage;
-    const key = city.toLowerCase().trim();
-    return cityImages[key] || defaultImage;
+  function startTripTo(cityName) {
+    setCity(cityName);
+    setShowCreate(true);
   }
 
   return (
     <>
-      {/* AI Hero Card */}
-      <div className="hero-card">
-        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.35rem" }}>
-          <span style={{ background: "rgba(255,255,255,0.2)", padding: "0.2rem 0.6rem", borderRadius: "var(--radius-full)", fontSize: "0.7rem", fontWeight: 600 }}>
-            Powered by OpenAI
-          </span>
+      {/* Hero */}
+      <section className="journal-hero">
+        <div className="journal-hero-copy rise">
+          <div className="eyebrow">AI trip planner · for groups</div>
+          <h1>
+            Where to next{firstName ? `, ${firstName}` : ""}? <em>Decide it together.</em>
+          </h1>
+          <p>
+            Collect places, vote as a group, and get a day-by-day route that actually fits — checked against real
+            distances and opening hours.
+          </p>
+          <div className="journal-hero-actions">
+            <button className="btn btn-primary btn-lg" onClick={() => setShowCreate(true)}>
+              <Icon name="sparkle" size={18} /> Plan a new trip
+            </button>
+            <button className="btn btn-secondary btn-lg" onClick={() => setShowJoin(true)}>
+              <Icon name="ticket" size={18} /> Join with code
+            </button>
+          </div>
         </div>
-        <h1>🧠 Plan your trip with AI</h1>
-        <p>Describe your dream trip and Voyanta will generate the perfect itinerary using OpenAI GPT — optimized for your group's votes, preferences, and travel distance.</p>
-        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-          <button className="btn btn-white btn-lg" onClick={() => setShowCreate(true)}>
-            ✨ Create a New Trip
-          </button>
-          <button className="btn btn-lg" style={{ background: "rgba(255,255,255,0.15)", color: "white", border: "1px solid rgba(255,255,255,0.25)" }}
-            onClick={() => setShowJoin(true)}>
-            🔗 Join with Code
-          </button>
-        </div>
-      </div>
 
-      {/* Trip Grid */}
+        <div className="dest-strip rise rise-2">
+          {DESTINATION_LIST.map((d, i) => (
+            <button
+              key={d.code}
+              type="button"
+              className={`dest-strip-item${i === 0 ? " dest-strip-item--featured" : ""}`}
+              style={{ backgroundImage: `url(${d.photo(900)})` }}
+              onClick={() => startTripTo(d.name)}
+              title={`Plan a trip to ${d.name}`}
+            >
+              <span className="dest-strip-code">{d.code}</span>
+              <span className="dest-strip-label">
+                <strong>{d.name}</strong>
+                <span>{d.tagline}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Trips */}
       <div className="section">
         <div className="section-header">
-          <h2>Your Trips</h2>
+          <div>
+            <div className="eyebrow">Your boarding passes</div>
+            <h2>Trips</h2>
+          </div>
+          {trips.length > 0 && (
+            <span className="mono" style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+              {String(trips.length).padStart(2, "0")} {trips.length === 1 ? "trip" : "trips"}
+            </span>
+          )}
         </div>
 
         {trips.length === 0 ? (
           <div className="empty-state">
-            <div className="emoji">🗺️</div>
-            <p>No trips yet. Create your first trip to get started!</p>
+            <div className="emoji">🧭</div>
+            <p>No trips yet — pick a destination above to start your first one.</p>
           </div>
         ) : (
-          <div className="card-grid">
-            {trips.map((trip) => (
-              <div
-                key={trip.id}
-                className="trip-card-photo"
-                onClick={() => navigate(`/trip/${trip.id}`)}
-                style={{ backgroundImage: `url(${getCityImage(trip.destination_city)})` }}
-              >
-                <div className="trip-card-overlay">
-                  <div className="trip-card-content">
-                    <span className="trip-card-city">📍 {trip.destination_city}</span>
-                    <h3 className="trip-card-title">{trip.title}</h3>
-                    <div className="trip-card-tags">
-                      <span>📅 {trip.days} days</span>
-                      {trip.budget && <span>💰 ₹{trip.budget}</span>}
+          <div className="pass-grid">
+            {trips.map((trip, i) => {
+              const d = getDestination(trip.destination_city);
+              return (
+                <button
+                  key={trip.id}
+                  type="button"
+                  className="pass rise"
+                  style={{ animationDelay: `${Math.min(i, 8) * 0.05}s` }}
+                  onClick={() => navigate(`/trip/${trip.id}`)}
+                >
+                  <div className="pass-photo" style={{ backgroundImage: `url(${d.photo(700)})` }}>
+                    <div className="pass-airline">
+                      <span>Voyanta</span>
+                      <span>No. {trip.invite_code || trip.id.slice(0, 6)}</span>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                  <div className="pass-body">
+                    <div className="pass-title">{trip.title}</div>
+                    <div className="pass-route">
+                      <b>YOU</b>
+                      <span className="pass-route-line">
+                        <Icon name="plane" size={16} />
+                      </span>
+                      <b>{d.code}</b>
+                    </div>
+                    <div className="pass-fields">
+                      <div className="pass-field">
+                        <small>Destination</small>
+                        <span>{d.name}</span>
+                      </div>
+                      <div className="pass-field">
+                        <small>Days</small>
+                        <span>{String(trip.days).padStart(2, "0")}</span>
+                      </div>
+                      <div className="pass-field">
+                        <small>Budget</small>
+                        <span>{trip.budget ? `₹${Number(trip.budget).toLocaleString("en-IN")}` : "Open"}</span>
+                      </div>
+                    </div>
+                    <div className="pass-barcode" />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -173,39 +227,61 @@ export default function DashboardPage() {
       {showCreate && (
         <div className="modal-overlay" onClick={() => setShowCreate(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginBottom: "1.25rem" }}>Create a Trip</h2>
+            <div className="eyebrow">New trip</div>
+            <h2 style={{ marginBottom: "1.25rem" }}>Where are you headed?</h2>
             <form onSubmit={createTrip}>
               <div className="form-group">
                 <label>Trip Name</label>
-                <input className="form-input" value={title} onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Weekend in Udaipur" required />
+                <input
+                  className="form-input"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Weekend in Udaipur"
+                  required
+                />
               </div>
               <div className="form-group">
                 <label>Destination</label>
                 <select className="form-input" value={city} onChange={(e) => setCity(e.target.value)} required>
                   <option value="">Select a destination</option>
-                  <option value="Udaipur">Udaipur</option>
-                  <option value="Jaipur">Jaipur</option>
-                  <option value="Goa">Goa</option>
-                  <option value="Manali">Manali</option>
-                  <option value="Kerala">Kerala</option>
+                  {DESTINATION_LIST.map((d) => (
+                    <option key={d.code} value={d.name}>
+                      {d.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div style={{ display: "flex", gap: "1rem" }}>
                 <div className="form-group" style={{ flex: 1 }}>
                   <label>Days</label>
-                  <input className="form-input" type="number" min={1} max={14} value={days}
-                    onChange={(e) => setDays(e.target.value)} required />
+                  <input
+                    className="form-input"
+                    type="number"
+                    min={1}
+                    max={14}
+                    value={days}
+                    onChange={(e) => setDays(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="form-group" style={{ flex: 1 }}>
                   <label>Budget (₹)</label>
-                  <input className="form-input" type="number" value={budget}
-                    onChange={(e) => setBudget(e.target.value)} placeholder="Optional" />
+                  <input
+                    className="form-input"
+                    type="number"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                    placeholder="Optional"
+                  />
                 </div>
               </div>
               <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
-                <button type="submit" className="btn btn-primary">Create Trip</button>
-                <button type="button" className="btn btn-secondary" onClick={() => setShowCreate(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary">
+                  Create Trip
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => setShowCreate(false)}>
+                  Cancel
+                </button>
               </div>
             </form>
           </div>
@@ -216,17 +292,30 @@ export default function DashboardPage() {
       {showJoin && (
         <div className="modal-overlay" onClick={() => setShowJoin(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginBottom: "1.25rem" }}>Join a Trip</h2>
+            <div className="eyebrow">Invite code</div>
+            <h2 style={{ marginBottom: "1.25rem" }}>Join your group</h2>
             <form onSubmit={joinTrip}>
               <div className="form-group">
                 <label>Invite Code</label>
-                <input className="form-input" value={joinCode} onChange={(e) => setJoinCode(e.target.value)}
-                  placeholder="e.g. KI4XZW" required style={{ letterSpacing: "0.15em", fontWeight: 700, textTransform: "uppercase" }} />
+                <input
+                  className="form-input"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value)}
+                  placeholder="e.g. KI4XZW"
+                  required
+                  style={{ letterSpacing: "0.15em", fontWeight: 700, textTransform: "uppercase" }}
+                />
               </div>
-              {joinError && <p style={{ color: "var(--danger)", fontSize: "0.82rem", marginBottom: "0.75rem" }}>{joinError}</p>}
+              {joinError && (
+                <p style={{ color: "var(--danger)", fontSize: "0.82rem", marginBottom: "0.75rem" }}>{joinError}</p>
+              )}
               <div style={{ display: "flex", gap: "0.5rem" }}>
-                <button type="submit" className="btn btn-primary">Join Trip</button>
-                <button type="button" className="btn btn-secondary" onClick={() => setShowJoin(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary">
+                  Join Trip
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => setShowJoin(false)}>
+                  Cancel
+                </button>
               </div>
             </form>
           </div>

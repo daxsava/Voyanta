@@ -69,7 +69,8 @@ export default function ExpensePage() {
   return (
     <>
       <div className="page-header">
-        <h1>💰 Smart Expense Split</h1>
+        <div className="eyebrow">Ledger</div>
+        <h1>Who owes whom</h1>
         <p>Track spending and let Voyanta calculate fair settlements</p>
       </div>
 

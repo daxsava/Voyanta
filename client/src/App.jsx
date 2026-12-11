@@ -1,7 +1,8 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import Sidebar from "./components/Sidebar";
 import LoginPage from "./pages/LoginPage";
+import LandingPage from "./pages/LandingPage";
 import DashboardPage from "./pages/DashboardPage";
 import TripDashboardPage from "./pages/TripDashboardPage";
 import WishlistPage from "./pages/WishlistPage";
@@ -13,8 +14,11 @@ import LoadingSpinner from "./components/LoadingSpinner";
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
+  const { pathname } = useLocation();
   if (loading) return <LoadingSpinner message="Loading..." />;
-  return user ? children : <Navigate to="/login" />;
+  if (user) return children;
+  // Signed-out visitors see the landing page at "/", and the login page anywhere else.
+  return pathname === "/" ? <LandingPage /> : <Navigate to="/login" />;
 }
 
 export default function App() {

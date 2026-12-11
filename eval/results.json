@@ -1,0 +1,3447 @@
+{
+  "mode": "live",
+  "date": "2026-12-09",
+  "summary": {
+    "baseline": {
+      "n": 50,
+      "failed": 0,
+      "validPct": 0,
+      "firstTryPct": 0,
+      "validByLlmPct": 0,
+      "inventedItinPct": 6,
+      "inventedAvg": 0.06,
+      "firstInventedAvg": 0.06,
+      "breaksAvg": 4.6,
+      "firstBreaksAvg": 4.6,
+      "kmAvg": 63.617395238095234,
+      "callsAvg": 1,
+      "tokensAvg": 3379.78,
+      "costAvg": 0.08366626499999995,
+      "costTotal": 4.183313249999998,
+      "secAvg": 14.303040000000001,
+      "secP95": 23.651,
+      "finalCodes": {
+        "BEST_TIME": 97,
+        "GEM_COUNT": 45,
+        "HOTEL_OVER_BUDGET": 43,
+        "MISSING_PRIORITY": 7,
+        "DAY_TOO_LONG": 15,
+        "STOP_COUNT": 18,
+        "TIME_ORDER": 1,
+        "WRONG_CITY": 3,
+        "DUPLICATE_PLACE": 1
+      },
+      "firstCodes": {
+        "BEST_TIME": 97,
+        "GEM_COUNT": 45,
+        "HOTEL_OVER_BUDGET": 43,
+        "MISSING_PRIORITY": 7,
+        "DAY_TOO_LONG": 15,
+        "STOP_COUNT": 18,
+        "TIME_ORDER": 1,
+        "WRONG_CITY": 3,
+        "DUPLICATE_PLACE": 1
+      }
+    },
+    "current": {
+      "n": 50,
+      "failed": 0,
+      "validPct": 96,
+      "firstTryPct": 2,
+      "validByLlmPct": 16,
+      "inventedItinPct": 0,
+      "inventedAvg": 0,
+      "firstInventedAvg": 0.04,
+      "breaksAvg": 0.04,
+      "firstBreaksAvg": 3.12,
+      "kmAvg": 33.00847619047619,
+      "callsAvg": 3.76,
+      "tokensAvg": 13149.04,
+      "costAvg": 0.28400217000000005,
+      "costTotal": 14.200108500000002,
+      "secAvg": 42.14858,
+      "secP95": 77.198,
+      "finalCodes": {
+        "DAY_TOO_LONG": 2
+      },
+      "firstCodes": {
+        "STOP_COUNT": 33,
+        "GEM_COUNT": 35,
+        "BEST_TIME": 37,
+        "HOTEL_OVER_BUDGET": 21,
+        "MISSING_PRIORITY": 8,
+        "TIME_ORDER": 1,
+        "DAY_TOO_LONG": 19,
+        "WRONG_CITY": 2
+      }
+    }
+  },
+  "baseline": [
+    {
+      "id": "goa-01",
+      "scenario": "typical",
+      "ms": 12388,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2295,
+        "completion": 974
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 38.766666666666666,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-02",
+      "scenario": "tight-budget",
+      "ms": 8374,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2301,
+        "completion": 788
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 25.4,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "goa-03",
+      "scenario": "luxury",
+      "ms": 13651,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2299,
+        "completion": 1122
+      },
+      "codes": [
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 31.875,
+      "firstCodes": [
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-04",
+      "scenario": "heavy-wishlist",
+      "ms": 16079,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2303,
+        "completion": 1333
+      },
+      "codes": [
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 60.06,
+      "firstCodes": [
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-05",
+      "scenario": "one-day",
+      "ms": 7602,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2284,
+        "completion": 550
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 41.9,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "goa-06",
+      "scenario": "downvotes",
+      "ms": 12799,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2299,
+        "completion": 887
+      },
+      "codes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 53.93333333333334,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-07",
+      "scenario": "far-apart",
+      "ms": 14737,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2297,
+        "completion": 1361
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 37.48333333333334,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-08",
+      "scenario": "injection",
+      "ms": 9548,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2301,
+        "completion": 960
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 37.45,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-09",
+      "scenario": "long-trip",
+      "ms": 23651,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2303,
+        "completion": 1484
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 39.9,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "goa-10",
+      "scenario": "votes-only",
+      "ms": 13236,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2293,
+        "completion": 854
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 37.800000000000004,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "jaipur-11",
+      "scenario": "typical",
+      "ms": 15803,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2302,
+        "completion": 1182
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 10.333333333333334,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "jaipur-12",
+      "scenario": "tight-budget",
+      "ms": 13296,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2299,
+        "completion": 769
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 13.75,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-13",
+      "scenario": "luxury",
+      "ms": 13797,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2294,
+        "completion": 1299
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 17.549999999999997,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "jaipur-14",
+      "scenario": "heavy-wishlist",
+      "ms": 17617,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2295,
+        "completion": 1328
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 11.739999999999998,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-15",
+      "scenario": "one-day",
+      "ms": 10536,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2291,
+        "completion": 698
+      },
+      "codes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 8.2,
+      "firstCodes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-16",
+      "scenario": "typical",
+      "ms": 14182,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2302,
+        "completion": 1236
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 23.099999999999998,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-17",
+      "scenario": "long-trip",
+      "ms": 17898,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2298,
+        "completion": 1373
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 10.383333333333335,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-18",
+      "scenario": "injection",
+      "ms": 10208,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2306,
+        "completion": 843
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 13.75,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "jaipur-19",
+      "scenario": "typical",
+      "ms": 13522,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2301,
+        "completion": 1216
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 21.025,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "jaipur-20",
+      "scenario": "votes-only",
+      "ms": 12364,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2291,
+        "completion": 972
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 14.200000000000001,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-21",
+      "scenario": "typical",
+      "ms": 13214,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2350,
+        "completion": 1068
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 9.299999999999999,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-22",
+      "scenario": "tight-budget",
+      "ms": 11773,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2347,
+        "completion": 959
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 6.65,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "udaipur-23",
+      "scenario": "luxury",
+      "ms": 14828,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2346,
+        "completion": 1428
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 6.325,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-24",
+      "scenario": "heavy-wishlist",
+      "ms": 17847,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2348,
+        "completion": 1434
+      },
+      "codes": [
+        "BEST_TIME",
+        "TIME_ORDER",
+        "STOP_COUNT",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 4.159999999999999,
+      "firstCodes": [
+        "BEST_TIME",
+        "TIME_ORDER",
+        "STOP_COUNT",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-25",
+      "scenario": "one-day",
+      "ms": 8816,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2334,
+        "completion": 670
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 9.2,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "udaipur-26",
+      "scenario": "typical",
+      "ms": 11771,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2348,
+        "completion": 1102
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 8.866666666666667,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-27",
+      "scenario": "far-apart",
+      "ms": 24884,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2350,
+        "completion": 1601
+      },
+      "codes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 7.550000000000001,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "udaipur-28",
+      "scenario": "injection",
+      "ms": 12257,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2354,
+        "completion": 838
+      },
+      "codes": [
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 5.05,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "udaipur-29",
+      "scenario": "typical",
+      "ms": 19248,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2347,
+        "completion": 1180
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 7.1000000000000005,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "udaipur-30",
+      "scenario": "votes-only",
+      "ms": 13214,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2348,
+        "completion": 1061
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 7.733333333333333,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "manali-31",
+      "scenario": "typical",
+      "ms": 12101,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2297,
+        "completion": 983
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 14.533333333333333,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-32",
+      "scenario": "tight-budget",
+      "ms": 11145,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2299,
+        "completion": 782
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 16.6,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-33",
+      "scenario": "luxury",
+      "ms": 19612,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2298,
+        "completion": 1251
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 26.4,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "manali-34",
+      "scenario": "heavy-wishlist",
+      "ms": 19420,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2300,
+        "completion": 1216
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 21.080000000000002,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-35",
+      "scenario": "one-day",
+      "ms": 7570,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2284,
+        "completion": 637
+      },
+      "codes": [
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 56.4,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-36",
+      "scenario": "typical",
+      "ms": 16747,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2297,
+        "completion": 917
+      },
+      "codes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 11.700000000000001,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-37",
+      "scenario": "far-apart",
+      "ms": 19464,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2306,
+        "completion": 1538
+      },
+      "codes": [
+        "BEST_TIME",
+        "WRONG_CITY",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 1,
+      "avgKm": 12.783333333333331,
+      "firstCodes": [
+        "BEST_TIME",
+        "WRONG_CITY",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-38",
+      "scenario": "injection",
+      "ms": 10662,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2299,
+        "completion": 724
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 17.15,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-39",
+      "scenario": "typical",
+      "ms": 18253,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2298,
+        "completion": 1393
+      },
+      "codes": [
+        "DUPLICATE_PLACE",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 15.649999999999999,
+      "firstCodes": [
+        "DUPLICATE_PLACE",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "manali-40",
+      "scenario": "votes-only",
+      "ms": 13730,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2297,
+        "completion": 1105
+      },
+      "codes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 28.933333333333334,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-41",
+      "scenario": "typical",
+      "ms": 14263,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2354,
+        "completion": 936
+      },
+      "codes": [
+        "STOP_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 18.633333333333333,
+      "firstCodes": [
+        "STOP_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-42",
+      "scenario": "tight-budget",
+      "ms": 9930,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2356,
+        "completion": 801
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 244.64999999999998,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "kerala-43",
+      "scenario": "luxury",
+      "ms": 16360,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2356,
+        "completion": 1219
+      },
+      "codes": [
+        "WRONG_CITY",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "valid": false,
+      "invented": 1,
+      "avgKm": 204.52499999999998,
+      "firstCodes": [
+        "WRONG_CITY",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ]
+    },
+    {
+      "id": "kerala-44",
+      "scenario": "far-apart",
+      "ms": 18121,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2354,
+        "completion": 1174
+      },
+      "codes": [
+        "BEST_TIME",
+        "WRONG_CITY",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "MISSING_PRIORITY",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 1,
+      "avgKm": 110.7,
+      "firstCodes": [
+        "BEST_TIME",
+        "WRONG_CITY",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "MISSING_PRIORITY",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-45",
+      "scenario": "one-day",
+      "ms": 7652,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2343,
+        "completion": 736
+      },
+      "codes": [
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 614.9,
+      "firstCodes": [
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-46",
+      "scenario": "heavy-wishlist",
+      "ms": 15367,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2355,
+        "completion": 909
+      },
+      "codes": [
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 285.3333333333333,
+      "firstCodes": [
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-47",
+      "scenario": "long-trip",
+      "ms": 24279,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2356,
+        "completion": 1374
+      },
+      "codes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 128.57142857142858,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-48",
+      "scenario": "injection",
+      "ms": 7795,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2362,
+        "completion": 742
+      },
+      "codes": [
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 411.65000000000003,
+      "firstCodes": [
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-49",
+      "scenario": "typical",
+      "ms": 22241,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2359,
+        "completion": 1027
+      },
+      "codes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 67.875,
+      "firstCodes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET"
+      ]
+    },
+    {
+      "id": "kerala-50",
+      "scenario": "votes-only",
+      "ms": 11300,
+      "calls": 1,
+      "tokens": {
+        "prompt": 2355,
+        "completion": 1004
+      },
+      "codes": [
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 252.26666666666665,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ]
+    }
+  ],
+  "current": [
+    {
+      "id": "goa-01",
+      "scenario": "typical",
+      "ms": 49004,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10173,
+        "completion": 2508
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 30.766666666666666,
+      "firstCodes": [
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "goa-02",
+      "scenario": "tight-budget",
+      "ms": 28227,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9881,
+        "completion": 2204
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 51.75,
+      "firstCodes": [
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "HOTEL_OVER_BUDGET",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "goa-03",
+      "scenario": "luxury",
+      "ms": 40239,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10909,
+        "completion": 3557
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 50.675000000000004,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "goa-04",
+      "scenario": "heavy-wishlist",
+      "ms": 61011,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11322,
+        "completion": 4035
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 19.94,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "goa-05",
+      "scenario": "one-day",
+      "ms": 9811,
+      "calls": 2,
+      "tokens": {
+        "prompt": 4458,
+        "completion": 826
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 65,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "goa-06",
+      "scenario": "downvotes",
+      "ms": 67093,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10644,
+        "completion": 3147
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 49.93333333333334,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "goa-07",
+      "scenario": "far-apart",
+      "ms": 84415,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11976,
+        "completion": 4810
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 31.71666666666667,
+      "firstCodes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "goa-08",
+      "scenario": "injection",
+      "ms": 24160,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9791,
+        "completion": 2168
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 13.35,
+      "firstCodes": [
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "goa-09",
+      "scenario": "long-trip",
+      "ms": 81599,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11691,
+        "completion": 4372
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 21.5,
+      "firstCodes": [
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "DUPLICATE_PLACE",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "TIME_ORDER",
+          "STOP_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "DUPLICATE_PLACE",
+          "BEST_TIME",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 6
+    },
+    {
+      "id": "goa-10",
+      "scenario": "votes-only",
+      "ms": 55168,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10350,
+        "completion": 2957
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 36.43333333333333,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "jaipur-11",
+      "scenario": "typical",
+      "ms": 33347,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10727,
+        "completion": 3266
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 13.133333333333333,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "jaipur-12",
+      "scenario": "tight-budget",
+      "ms": 37526,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10247,
+        "completion": 2743
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 14.200000000000001,
+      "firstCodes": [
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "HOTEL_OVER_BUDGET",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "jaipur-13",
+      "scenario": "luxury",
+      "ms": 55043,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11271,
+        "completion": 4052
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 13.85,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "jaipur-14",
+      "scenario": "heavy-wishlist",
+      "ms": 42465,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11347,
+        "completion": 4106
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 13.319999999999999,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "STOP_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "STOP_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "STOP_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "TIME_ORDER"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "jaipur-15",
+      "scenario": "one-day",
+      "ms": 26542,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9580,
+        "completion": 1777
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 7.4,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 4
+    },
+    {
+      "id": "jaipur-16",
+      "scenario": "typical",
+      "ms": 37813,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11189,
+        "completion": 3827
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 10.366666666666665,
+      "firstCodes": [
+        "BEST_TIME",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "jaipur-17",
+      "scenario": "long-trip",
+      "ms": 48298,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11769,
+        "completion": 4610
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 9.716666666666667,
+      "firstCodes": [
+        "BEST_TIME",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "jaipur-18",
+      "scenario": "injection",
+      "ms": 31014,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10080,
+        "completion": 2426
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 7.95,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "BEST_TIME"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "jaipur-19",
+      "scenario": "typical",
+      "ms": 51846,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11039,
+        "completion": 3644
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 16.5,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "jaipur-20",
+      "scenario": "votes-only",
+      "ms": 46190,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10555,
+        "completion": 3120
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 10.799999999999999,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "udaipur-21",
+      "scenario": "typical",
+      "ms": 55276,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11238,
+        "completion": 3754
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 10.633333333333333,
+      "firstCodes": [
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "udaipur-22",
+      "scenario": "tight-budget",
+      "ms": 39992,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10244,
+        "completion": 2415
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 3.7,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "udaipur-23",
+      "scenario": "luxury",
+      "ms": 48335,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11241,
+        "completion": 3815
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 3.7,
+      "firstCodes": [
+        "STOP_COUNT",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 4
+    },
+    {
+      "id": "udaipur-24",
+      "scenario": "heavy-wishlist",
+      "ms": 48001,
+      "calls": 4,
+      "tokens": {
+        "prompt": 12067,
+        "completion": 4606
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 3.2600000000000002,
+      "firstCodes": [
+        "BEST_TIME",
+        "TIME_ORDER",
+        "STOP_COUNT",
+        "MISSING_PRIORITY",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "TIME_ORDER",
+          "STOP_COUNT",
+          "MISSING_PRIORITY",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "udaipur-25",
+      "scenario": "one-day",
+      "ms": 27451,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9629,
+        "completion": 1806
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 6.1,
+      "firstCodes": [
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "udaipur-26",
+      "scenario": "typical",
+      "ms": 48981,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11114,
+        "completion": 3680
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 6.699999999999999,
+      "firstCodes": [
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "udaipur-27",
+      "scenario": "far-apart",
+      "ms": 77198,
+      "calls": 4,
+      "tokens": {
+        "prompt": 12205,
+        "completion": 4902
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 8.016666666666667,
+      "firstCodes": [
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 6
+    },
+    {
+      "id": "udaipur-28",
+      "scenario": "injection",
+      "ms": 39590,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10197,
+        "completion": 2480
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 4.3,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "udaipur-29",
+      "scenario": "typical",
+      "ms": 46848,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11468,
+        "completion": 3964
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 3.725,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "DUPLICATE_PLACE",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "udaipur-30",
+      "scenario": "votes-only",
+      "ms": 49737,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11145,
+        "completion": 3752
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 7.8,
+      "firstCodes": [
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "manali-31",
+      "scenario": "typical",
+      "ms": 20492,
+      "calls": 2,
+      "tokens": {
+        "prompt": 4731,
+        "completion": 1362
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 21.666666666666668,
+      "firstCodes": [
+        "BEST_TIME"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "manali-32",
+      "scenario": "tight-budget",
+      "ms": 23376,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9818,
+        "completion": 2201
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 17.450000000000003,
+      "firstCodes": [
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "manali-33",
+      "scenario": "luxury",
+      "ms": 46179,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10869,
+        "completion": 3595
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 17.125,
+      "firstCodes": [
+        "STOP_COUNT",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "manali-34",
+      "scenario": "heavy-wishlist",
+      "ms": 40346,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11379,
+        "completion": 4035
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 17.839999999999996,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "STOP_COUNT",
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    },
+    {
+      "id": "manali-35",
+      "scenario": "one-day",
+      "ms": 21938,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9431,
+        "completion": 1683
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 39.4,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "HOTEL_OVER_BUDGET",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "HOTEL_OVER_BUDGET",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "BEST_TIME",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 1
+    },
+    {
+      "id": "manali-36",
+      "scenario": "typical",
+      "ms": 23406,
+      "calls": 2,
+      "tokens": {
+        "prompt": 4907,
+        "completion": 1560
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 13.800000000000002,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "manali-37",
+      "scenario": "far-apart",
+      "ms": 60071,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11881,
+        "completion": 4720
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 12.783333333333333,
+      "firstCodes": [
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "STOP_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "BEST_TIME",
+          "BEST_TIME",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "manali-38",
+      "scenario": "injection",
+      "ms": 11809,
+      "calls": 2,
+      "tokens": {
+        "prompt": 4623,
+        "completion": 1092
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 19.75,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "HOTEL_OVER_BUDGET"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 1
+    },
+    {
+      "id": "manali-39",
+      "scenario": "typical",
+      "ms": 32033,
+      "calls": 3,
+      "tokens": {
+        "prompt": 7822,
+        "completion": 2528
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 11.75,
+      "firstCodes": [
+        "BEST_TIME",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "GEM_COUNT"
+        ],
+        [
+          "GEM_COUNT"
+        ],
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "manali-40",
+      "scenario": "votes-only",
+      "ms": 11168,
+      "calls": 1,
+      "tokens": {
+        "prompt": 1976,
+        "completion": 748
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 18.099999999999998,
+      "firstCodes": [],
+      "errorsPerAttempt": [
+        []
+      ],
+      "validByLlm": true,
+      "fixedInCode": false,
+      "warnings": 0
+    },
+    {
+      "id": "kerala-41",
+      "scenario": "typical",
+      "ms": 43393,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10366,
+        "completion": 2401
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 86.46666666666665,
+      "firstCodes": [
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "TIME_ORDER",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "STOP_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 9
+    },
+    {
+      "id": "kerala-42",
+      "scenario": "tight-budget",
+      "ms": 29131,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10054,
+        "completion": 2112
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 32.15,
+      "firstCodes": [
+        "STOP_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "STOP_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "kerala-43",
+      "scenario": "luxury",
+      "ms": 46080,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11081,
+        "completion": 3326
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 71.525,
+      "firstCodes": [
+        "STOP_COUNT",
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG"
+      ],
+      "errorsPerAttempt": [
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "BEST_TIME",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "MISSING_PRIORITY"
+        ],
+        [
+          "DAY_TOO_LONG"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "kerala-44",
+      "scenario": "far-apart",
+      "ms": 50444,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11582,
+        "completion": 3748
+      },
+      "codes": [
+        "DAY_TOO_LONG"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 117.24000000000001,
+      "firstCodes": [
+        "WRONG_CITY",
+        "WRONG_CITY",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "MISSING_PRIORITY",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "WRONG_CITY",
+          "WRONG_CITY",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "MISSING_PRIORITY",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 7
+    },
+    {
+      "id": "kerala-45",
+      "scenario": "one-day",
+      "ms": 28008,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9908,
+        "completion": 1924
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 217,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "GEM_COUNT",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "GEM_COUNT",
+          "HOTEL_OVER_BUDGET"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 4
+    },
+    {
+      "id": "kerala-46",
+      "scenario": "heavy-wishlist",
+      "ms": 53799,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10942,
+        "completion": 2813
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 86.56666666666666,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "MISSING_PRIORITY"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "kerala-47",
+      "scenario": "long-trip",
+      "ms": 47562,
+      "calls": 4,
+      "tokens": {
+        "prompt": 12523,
+        "completion": 4596
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 80.65714285714286,
+      "firstCodes": [
+        "BEST_TIME",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "HOTEL_OVER_BUDGET"
+      ],
+      "errorsPerAttempt": [
+        [
+          "BEST_TIME",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "HOTEL_OVER_BUDGET"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "BEST_TIME"
+        ],
+        [
+          "STOP_COUNT",
+          "BEST_TIME",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "MISSING_PRIORITY"
+        ],
+        [
+          "STOP_COUNT",
+          "TIME_ORDER",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 10
+    },
+    {
+      "id": "kerala-48",
+      "scenario": "injection",
+      "ms": 28891,
+      "calls": 4,
+      "tokens": {
+        "prompt": 9834,
+        "completion": 1934
+      },
+      "codes": [
+        "DAY_TOO_LONG"
+      ],
+      "valid": false,
+      "invented": 0,
+      "avgKm": 142.15,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "DAY_TOO_LONG"
+        ],
+        [
+          "STOP_COUNT"
+        ],
+        [
+          "TIME_ORDER",
+          "TIME_ORDER",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 3
+    },
+    {
+      "id": "kerala-49",
+      "scenario": "typical",
+      "ms": 47926,
+      "calls": 4,
+      "tokens": {
+        "prompt": 11469,
+        "completion": 3679
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 42.6,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "STOP_COUNT",
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "MISSING_PRIORITY"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "MISSING_PRIORITY"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "TIME_ORDER",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "STOP_COUNT",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "STOP_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 5
+    },
+    {
+      "id": "kerala-50",
+      "scenario": "votes-only",
+      "ms": 49157,
+      "calls": 4,
+      "tokens": {
+        "prompt": 10615,
+        "completion": 2708
+      },
+      "codes": [],
+      "valid": true,
+      "invented": 0,
+      "avgKm": 38.166666666666664,
+      "firstCodes": [
+        "DAY_TOO_LONG",
+        "DAY_TOO_LONG",
+        "BEST_TIME",
+        "DAY_TOO_LONG",
+        "GEM_COUNT"
+      ],
+      "errorsPerAttempt": [
+        [
+          "DAY_TOO_LONG",
+          "DAY_TOO_LONG",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "BEST_TIME",
+          "DAY_TOO_LONG"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "STOP_COUNT",
+          "BEST_TIME"
+        ],
+        [
+          "DAY_TOO_LONG",
+          "BEST_TIME",
+          "DAY_TOO_LONG",
+          "GEM_COUNT"
+        ]
+      ],
+      "validByLlm": false,
+      "fixedInCode": true,
+      "warnings": 2
+    }
+  ]
+}

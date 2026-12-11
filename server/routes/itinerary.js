@@ -2,121 +2,100 @@ const express = require("express");
 const router = express.Router();
 const supabase = require("../config/supabaseClient");
 const { generateItinerary, editItinerary } = require("../services/aiService");
+const { requireTripMember, fromBody } = require("../middleware/tripAccess");
+const { validate } = require("../middleware/validate");
+const { schemas } = require("../validation/schemas");
+const { sendServerError } = require("../utils/http");
+
+/**
+ * Loads everything the planner and validator need for a trip:
+ * the trip, its city's places tagged with group priority, hotels, and an
+ * id -> city map of all places (to detect places from another city).
+ */
+async function loadPlanningData(tripId, db = supabase) {
+  const { data: trips, error: tripErr } = await db.from("trips").select("*").eq("id", tripId);
+  if (tripErr) throw tripErr;
+  if (!trips || trips.length === 0) throw new Error("Trip not found");
+  const trip = trips[0];
+  const city = trip.destination_city;
+
+  const [placesRes, allRes, votesRes, wishRes, hotelsRes] = await Promise.all([
+    db.from("places").select("*").eq("city", city),
+    db.from("places").select("id, city"),
+    db.from("votes").select("place_id, vote").eq("trip_id", tripId),
+    db.from("wishlist").select("place_id").eq("trip_id", tripId),
+    db.from("hotels").select("*").eq("city", city).order("rating", { ascending: false }),
+  ]);
+  if (placesRes.error) throw placesRes.error;
+  if (!placesRes.data || placesRes.data.length === 0) throw new Error("No places found for " + city);
+
+  const voteTally = {};
+  (votesRes.data || []).forEach((v) => {
+    voteTally[v.place_id] = (voteTally[v.place_id] || 0) + v.vote;
+  });
+  const wishlistedIds = new Set((wishRes.data || []).map((w) => w.place_id));
+
+  const places = placesRes.data.map((p) => ({
+    ...p,
+    vote_score: voteTally[p.id] || 0,
+    is_wishlisted: wishlistedIds.has(p.id),
+    priority: wishlistedIds.has(p.id) || (voteTally[p.id] || 0) > 0 ? "HIGH" : "NORMAL",
+  }));
+
+  const allPlaceCities = new Map((allRes.data || []).map((p) => [Number(p.id), p.city]));
+
+  return { trip, city, places, hotels: hotelsRes.data || [], allPlaceCities };
+}
 
 // POST /api/itinerary/generate
-router.post("/generate", async (req, res) => {
-  try {
-    const { trip_id, preferences, hotel_location } = req.body;
-    console.log("📥 Generate request for trip_id:", trip_id);
+router.post(
+  "/generate",
+  validate(schemas.generateItinerary),
+  requireTripMember(fromBody("trip_id")),
+  async (req, res) => {
+    try {
+      const { trip_id, preferences, hotel_location, budget } = req.body;
+      const { trip, city, places, hotels, allPlaceCities } = await loadPlanningData(trip_id, req.db);
 
-    // 1. Fetch the trip (avoid .single() to prevent coercion error)
-    const { data: trips, error: tripErr } = await supabase
-      .from("trips")
-      .select("*")
-      .eq("id", trip_id);
-    console.log("📋 Trip query result:", { trips, tripErr });
-    if (tripErr) throw tripErr;
-    if (!trips || trips.length === 0) throw new Error("Trip not found: " + trip_id);
-    const trip = trips[0];
+      const result = await generateItinerary({
+        city,
+        days: trip.days,
+        places,
+        preferences,
+        hotelLocation: hotel_location,
+        hotels,
+        budget: budget ?? trip.budget,
+        allPlaceCities,
+      });
 
-    // 2. Get ALL places for this city
-    const { data: allPlaces, error: placesErr } = await supabase
-      .from("places")
-      .select("*")
-      .eq("city", trip.destination_city);
-    if (placesErr) throw placesErr;
-    if (!allPlaces || allPlaces.length === 0) throw new Error("No places found for " + trip.destination_city);
-
-    // 3. Get vote scores
-    const { data: votes } = await supabase
-      .from("votes")
-      .select("place_id, vote")
-      .eq("trip_id", trip_id);
-
-    const voteTally = {};
-    (votes || []).forEach((v) => {
-      voteTally[v.place_id] = (voteTally[v.place_id] || 0) + v.vote;
-    });
-
-    // 4. Get wishlisted place IDs
-    const { data: wishlist } = await supabase
-      .from("wishlist")
-      .select("place_id")
-      .eq("trip_id", trip_id);
-
-    const wishlistedIds = new Set((wishlist || []).map((w) => w.place_id));
-
-    // 5. Tag each place with priority info
-    const places = allPlaces.map((p) => ({
-      ...p,
-      vote_score: voteTally[p.id] || 0,
-      is_wishlisted: wishlistedIds.has(p.id),
-      priority: wishlistedIds.has(p.id) || (voteTally[p.id] || 0) > 0 ? "HIGH" : "NORMAL",
-    }));
-
-    // 6. Fetch hotels for this city
-    const { data: hotels } = await supabase
-      .from("hotels")
-      .select("*")
-      .eq("city", trip.destination_city)
-      .order("rating", { ascending: false });
-
-    // 7. Call OpenAI
-    const result = await generateItinerary({
-      city: trip.destination_city,
-      days: trip.days,
-      places,
-      preferences,
-      hotelLocation: hotel_location,
-      hotels: hotels || [],
-      budget: req.body.budget,
-    });
-
-    // 5. Return the itinerary (frontend saves to Supabase)
-    res.json({
-      trip_id,
-      destination: trip.destination_city,
-      days: trip.days,
-      ...result,
-    });
-  } catch (err) {
-    console.error("Itinerary generation error:", err);
-    res.status(500).json({ error: "Failed to generate itinerary", detail: err.message });
+      // Frontend saves the itinerary to Supabase.
+      res.json({ trip_id, destination: city, days: trip.days, ...result });
+    } catch (err) {
+      console.error("Itinerary generation error:", err.message);
+      sendServerError(res, "Failed to generate itinerary", err);
+    }
   }
-});
+);
 
 // POST /api/itinerary/edit
-router.post("/edit", async (req, res) => {
+router.post("/edit", validate(schemas.editItinerary), requireTripMember(fromBody("trip_id")), async (req, res) => {
   try {
     const { trip_id, current_itinerary, edit_instruction } = req.body;
-
-    // Fetch trip for city
-    const { data: trips, error: tripErr } = await supabase
-      .from("trips")
-      .select("destination_city")
-      .eq("id", trip_id);
-    if (tripErr) throw tripErr;
-    if (!trips || trips.length === 0) throw new Error("Trip not found");
-    const trip = trips[0];
-
-    // Fetch all places for the city (so AI can swap in new ones)
-    const { data: places, error: placesErr } = await supabase
-      .from("places")
-      .select("*")
-      .eq("city", trip.destination_city);
-    if (placesErr) throw placesErr;
+    const { trip, city, places, allPlaceCities } = await loadPlanningData(trip_id, req.db);
 
     const result = await editItinerary({
-      city: trip.destination_city,
+      city,
+      days: trip.days,
       currentItinerary: current_itinerary,
       editInstruction: edit_instruction,
       places,
+      allPlaceCities,
     });
 
     res.json({ trip_id, ...result });
   } catch (err) {
-    console.error("Itinerary edit error:", err);
-    res.status(500).json({ error: "Failed to edit itinerary", detail: err.message });
+    console.error("Itinerary edit error:", err.message);
+    sendServerError(res, "Failed to edit itinerary", err);
   }
 });
 

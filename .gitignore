@@ -27,3 +27,9 @@ Thumbs.db
 
 # Temp files
 /tmp/
+
+# Eval mock runs (not real results)
+eval/results.mock.*
+.vercel
+.env*
+!.env.example

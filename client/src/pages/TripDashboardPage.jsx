@@ -3,6 +3,8 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
 import { fetchMembers, fetchHotels, getHotelRecommendations, updateTrip, deleteTrip } from "../services/api";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Icon from "../components/Icon";
+import { getDestination } from "../data/destinations";
 
 const DESTINATIONS = ["Udaipur", "Jaipur", "Goa", "Manali", "Kerala"];
 
@@ -124,22 +126,37 @@ export default function TripDashboardPage() {
 
   return (
     <>
-      <div className="page-header">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-          <div>
-            <h1>{trip.title}</h1>
-            <p>📍 {trip.destination_city} · 📅 {trip.days} days {trip.budget ? `· 💰 ₹${trip.budget}` : ""}</p>
-          </div>
-          <div style={{ display: "flex", gap: "0.5rem" }}>
-            <button className="btn btn-secondary btn-sm" onClick={openEditModal}>
-              ✏️ Edit
+      <header
+        className="trip-cover rise"
+        style={{ backgroundImage: `url(${getDestination(trip.destination_city).photo(1800)})` }}
+      >
+        <div className="trip-cover-top">
+          <span className="eyebrow">
+            {getDestination(trip.destination_city).code} · {getDestination(trip.destination_city).region}
+          </span>
+          <div className="trip-cover-actions">
+            <button className="btn btn-ghost-light btn-sm" onClick={openEditModal}>
+              <Icon name="edit" size={15} /> Edit
             </button>
-            <button className="btn btn-danger btn-sm" onClick={handleDeleteTrip}>
-              🗑️ Delete
+            <button className="btn btn-ghost-light btn-sm" onClick={handleDeleteTrip}>
+              <Icon name="trash" size={15} /> Delete
             </button>
           </div>
         </div>
-      </div>
+        <div>
+          <h1>{trip.title}</h1>
+          <div className="trip-cover-meta">
+            <span className="chip">
+              <Icon name="pin" size={14} /> {trip.destination_city}
+            </span>
+            <span className="chip">{trip.days} days</span>
+            {trip.budget ? <span className="chip">₹{Number(trip.budget).toLocaleString("en-IN")}</span> : null}
+            <span className="chip">
+              {members.length} {members.length === 1 ? "traveller" : "travellers"}
+            </span>
+          </div>
+        </div>
+      </header>
 
       {/* Invite Code Bar */}
       <div className="invite-bar">
@@ -148,14 +165,14 @@ export default function TripDashboardPage() {
           <span className="invite-code" style={{ marginLeft: "0.75rem" }}>{trip.invite_code}</span>
         </div>
         <button className="btn btn-sm btn-secondary" onClick={() => navigator.clipboard.writeText(trip.invite_code)}>
-          📋 Copy
+          <Icon name="copy" size={14} /> Copy
         </button>
       </div>
 
       {/* Feature Cards — Trip Control Center */}
       <div className="card-grid" style={{ marginBottom: "2rem" }}>
         <Link to={`/trip/${tripId}/itinerary`} className="feature-card" style={{ textDecoration: "none" }}>
-          <div className="feature-icon ai">🤖</div>
+          <div className="feature-icon ai"><Icon name="route" size={22} /></div>
           <div className="feature-card-text">
             <div className="feature-card-stat primary">{stats.wishlist > 0 ? "Ready" : "—"}</div>
             <h3>AI Itinerary</h3>
@@ -163,7 +180,7 @@ export default function TripDashboardPage() {
           </div>
         </Link>
         <Link to={`/trip/${tripId}/voting`} className="feature-card" style={{ textDecoration: "none" }}>
-          <div className="feature-icon vote">🗳️</div>
+          <div className="feature-icon vote"><Icon name="vote" size={22} /></div>
           <div className="feature-card-text">
             <div className="feature-card-stat secondary">{stats.votes}</div>
             <h3>Voting Activity</h3>
@@ -171,7 +188,7 @@ export default function TripDashboardPage() {
           </div>
         </Link>
         <Link to={`/trip/${tripId}/expenses`} className="feature-card" style={{ textDecoration: "none" }}>
-          <div className="feature-icon expense">💰</div>
+          <div className="feature-icon expense"><Icon name="wallet" size={22} /></div>
           <div className="feature-card-text">
             <div className="feature-card-stat success">₹{stats.expenses}</div>
             <h3>Expense Summary</h3>
@@ -179,9 +196,9 @@ export default function TripDashboardPage() {
           </div>
         </Link>
         <Link to={`/trip/${tripId}/explore`} className="feature-card" style={{ textDecoration: "none" }}>
-          <div className="feature-icon explore">🗺️</div>
+          <div className="feature-icon explore"><Icon name="map" size={22} /></div>
           <div className="feature-card-text">
-            <div className="feature-card-stat" style={{ color: "#06B6D4" }}>Live</div>
+            <div className="feature-card-stat secondary">Live</div>
             <h3>Explore & Weather</h3>
             <p>Interactive map & live weather forecast</p>
           </div>
@@ -191,11 +208,11 @@ export default function TripDashboardPage() {
       {/* AI Hotel Recommendations — Chat Style */}
       <div className="section">
         <div className="section-header">
-          <h2>🏨 Hotel Recommendations</h2>
+          <h2>Where to stay</h2>
         </div>
         <div className="card">
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.75rem" }}>
-            <span style={{ fontSize: "1.1rem" }}>🤖</span>
+            <Icon name="bed" size={20} />
             <span style={{ fontWeight: 600, fontSize: "0.85rem", color: "var(--text-secondary)" }}>
               Ask AI for hotel recommendations in {trip.destination_city}
             </span>
@@ -216,8 +233,8 @@ export default function TripDashboardPage() {
             {["Budget hotels under ₹2000/night", "Luxury hotels with spa", "Hotels near the lake", "Best value for money"].map((q) => (
               <button
                 key={q}
-                className="btn btn-sm"
-                style={{ background: "var(--background)", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: "0.72rem" }}
+                className="btn btn-sm prompt-chip"
+                style={{ fontSize: "0.74rem" }}
                 onClick={() => { setHotelQuery(q); }}
               >
                 {q}
@@ -234,8 +251,8 @@ export default function TripDashboardPage() {
 
           {/* AI Summary */}
           {hotelSummary && (
-            <div style={{ background: "var(--primary-bg)", padding: "0.75rem 1rem", borderRadius: "var(--radius)", marginBottom: "1rem", fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
-              🤖 {hotelSummary}
+            <div className="ai-note">
+              {hotelSummary}
             </div>
           )}
 
@@ -298,7 +315,7 @@ export default function TripDashboardPage() {
       {/* Members Avatar Stack */}
       <div className="section">
         <div className="section-header">
-          <h2>Members ({members.length})</h2>
+          <h2>Travellers ({members.length})</h2>
         </div>
         <div className="avatar-stack-container">
           <div className="avatar-stack">
@@ -335,7 +352,8 @@ export default function TripDashboardPage() {
       {showEdit && (
         <div className="modal-overlay" onClick={() => setShowEdit(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ marginBottom: "1.25rem" }}>Edit Trip Details</h2>
+            <div className="eyebrow">Trip details</div>
+            <h2 style={{ marginBottom: "1.25rem" }}>Edit trip</h2>
             <form onSubmit={handleEditTrip}>
               <div className="form-group">
                 <label>Trip Name</label>

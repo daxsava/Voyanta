@@ -101,7 +101,8 @@ export default function VotingPage() {
   return (
     <>
       <div className="page-header">
-        <h1>🗳️ Collaborative Voting</h1>
+        <div className="eyebrow">Group decision</div>
+        <h1>Cast your votes</h1>
         <p>Vote on places your group should visit — top picks shape the AI itinerary</p>
       </div>
 

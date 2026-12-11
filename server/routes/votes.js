@@ -1,25 +1,21 @@
 const express = require("express");
 const router = express.Router();
 const supabase = require("../config/supabaseClient");
+const { requireTripMember, fromParam } = require("../middleware/tripAccess");
 
 // GET /api/votes/:tripId — aggregate vote results
-router.get("/:tripId", async (req, res) => {
+router.get("/:tripId", requireTripMember(fromParam("tripId")), async (req, res) => {
+  const db = req.db || supabase;
   try {
     const { tripId } = req.params;
 
     // Fetch all votes for this trip (with user_id)
-    const { data: votes, error } = await supabase
-      .from("votes")
-      .select("place_id, vote, user_id")
-      .eq("trip_id", tripId);
+    const { data: votes, error } = await db.from("votes").select("place_id, vote, user_id").eq("trip_id", tripId);
     if (error) throw error;
 
     // Get unique user IDs and fetch names
     const userIds = [...new Set(votes.map((v) => v.user_id))];
-    const { data: users } = await supabase
-      .from("users")
-      .select("id, full_name, email")
-      .in("id", userIds);
+    const { data: users } = await db.from("users").select("id, full_name, email").in("id", userIds);
     const nameMap = {};
     (users || []).forEach((u) => {
       nameMap[u.id] = u.full_name || u.email || u.id.slice(0, 8);
@@ -45,7 +41,7 @@ router.get("/:tripId", async (req, res) => {
       return res.json([]);
     }
 
-    const { data: places, error: placesErr } = await supabase
+    const { data: places, error: placesErr } = await db
       .from("places")
       .select("id, name, category, rating")
       .in("id", placeIds);

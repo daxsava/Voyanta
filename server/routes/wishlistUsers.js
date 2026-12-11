@@ -1,13 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const supabase = require("../config/supabaseClient");
+const { requireTripMember, fromParam } = require("../middleware/tripAccess");
 
 // GET /api/wishlist/:tripId — get wishlist entries with user info
-router.get("/:tripId", async (req, res) => {
+router.get("/:tripId", requireTripMember(fromParam("tripId")), async (req, res) => {
+  const db = req.db || supabase;
   try {
     const { tripId } = req.params;
 
-    const { data: wishlist, error: wErr } = await supabase
+    const { data: wishlist, error: wErr } = await db
       .from("wishlist")
       .select("place_id, added_by")
       .eq("trip_id", tripId);
@@ -16,10 +18,7 @@ router.get("/:tripId", async (req, res) => {
     // Get unique user IDs
     const userIds = [...new Set((wishlist || []).map((w) => w.added_by))];
 
-    const { data: users } = await supabase
-      .from("users")
-      .select("id, full_name, email, avatar_url")
-      .in("id", userIds);
+    const { data: users } = await db.from("users").select("id, full_name, email, avatar_url").in("id", userIds);
 
     // Group by place_id → list of users who wishlisted it
     const grouped = {};

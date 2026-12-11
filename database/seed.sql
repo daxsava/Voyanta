@@ -1,5 +1,5 @@
 -- ============================================
--- TravelMind — Seed Data for `places` Table
+-- Voyanta — Seed Data for `places` Table
 -- Run this AFTER schema.sql in Supabase SQL Editor
 -- ============================================
 

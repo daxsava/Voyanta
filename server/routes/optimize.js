@@ -2,24 +2,27 @@ const express = require("express");
 const router = express.Router();
 const supabase = require("../config/supabaseClient");
 const { calculateRouteDistance, optimizeRoute } = require("../utils/haversine");
+const { requireTripMember, fromBody } = require("../middleware/tripAccess");
+const { validate } = require("../middleware/validate");
+const { schemas } = require("../validation/schemas");
+const { sendServerError } = require("../utils/http");
 
 // Helper: enrich places with lat/lng from database if missing
 async function enrichPlaces(places) {
-  const needsEnrich = places.filter(p => p.place_id && !(p.latitude || p.lat));
+  const needsEnrich = places.filter((p) => p.place_id && !(p.latitude || p.lat));
   if (needsEnrich.length === 0) return places;
 
-  const ids = needsEnrich.map(p => p.place_id).filter(Boolean);
+  const ids = needsEnrich.map((p) => p.place_id).filter(Boolean);
   if (ids.length === 0) return places;
 
-  const { data: dbPlaces } = await supabase
-    .from("places")
-    .select("id, name, latitude, longitude")
-    .in("id", ids);
+  const { data: dbPlaces } = await supabase.from("places").select("id, name, latitude, longitude").in("id", ids);
 
   const placeMap = {};
-  (dbPlaces || []).forEach(p => { placeMap[p.id] = p; });
+  (dbPlaces || []).forEach((p) => {
+    placeMap[p.id] = p;
+  });
 
-  return places.map(p => {
+  return places.map((p) => {
     if ((p.latitude || p.lat) && (p.longitude || p.lng)) return p;
     const db = placeMap[p.place_id];
     if (!db) return p;
@@ -28,7 +31,7 @@ async function enrichPlaces(places) {
 }
 
 // POST /api/optimize — optimize a single day's route
-router.post("/", async (req, res) => {
+router.post("/", validate(schemas.optimizePlaces), async (req, res) => {
   try {
     const { places } = req.body;
     if (!places || !Array.isArray(places)) {
@@ -45,7 +48,7 @@ router.post("/", async (req, res) => {
 });
 
 // POST /api/optimize/distance — calculate route distance without optimizing
-router.post("/distance", async (req, res) => {
+router.post("/distance", validate(schemas.optimizePlaces), async (req, res) => {
   try {
     const { places } = req.body;
     if (!places || !Array.isArray(places)) {
@@ -62,7 +65,7 @@ router.post("/distance", async (req, res) => {
 });
 
 // POST /api/optimize/trip — optimize all days for a trip's itinerary
-router.post("/trip", async (req, res) => {
+router.post("/trip", validate(schemas.optimizeTrip), requireTripMember(fromBody("trip_id")), async (req, res) => {
   try {
     const { trip_id, itinerary } = req.body;
     if (!itinerary) {
@@ -108,7 +111,7 @@ router.post("/trip", async (req, res) => {
       const result = optimizeRoute(enrichedPlaces);
 
       // Map back to original format
-      optimizedItinerary[dayKey] = result.optimizedPlaces.map((p, idx) => ({
+      optimizedItinerary[dayKey] = result.optimizedPlaces.map((p) => ({
         place: p.place || p.name,
         place_id: p.place_id,
         time_of_day: p.time_of_day,
@@ -133,8 +136,8 @@ router.post("/trip", async (req, res) => {
       reasoning: "Routes optimized using nearest-neighbor algorithm to minimize travel distance.",
     });
   } catch (err) {
-    console.error("Trip optimization error:", err);
-    res.status(500).json({ error: "Failed to optimize trip routes", detail: err.message });
+    console.error("Trip optimization error:", err.message);
+    sendServerError(res, "Failed to optimize trip routes", err);
   }
 });
 

@@ -186,7 +186,12 @@ export default function ItineraryPage() {
         duration_hours: p.duration_hours,
         notes: p.notes,
         is_hidden_gem: p.is_hidden_gem || false,
+        latitude: p.latitude,
+        longitude: p.longitude,
       }));
+      if (newItinerary.km_per_day) {
+        newItinerary.km_per_day = { ...newItinerary.km_per_day, [dayKey]: result.totalKm };
+      }
       setItinerary(newItinerary);
       localStorage.setItem(storageKey, JSON.stringify(newItinerary));
       await saveToSupabase(newItinerary.itinerary);
@@ -222,15 +227,13 @@ export default function ItineraryPage() {
     <>
       {/* AI Banner */}
       <div className="ai-banner">
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.35rem" }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/>
-          </svg>
-          <h2>AI-Generated Itinerary</h2>
+        <div className="eyebrow" style={{ color: "var(--saffron)", marginBottom: "0.5rem" }}>
+          Route · checked by the planner
         </div>
+        <h2>Your day-by-day itinerary</h2>
         <p>
-          {trip?.destination_city && <><strong>📍 {trip.destination_city}</strong> · </>}
-          Powered by <strong>OpenAI GPT</strong> — optimized using group preferences, travel distance, and activity balance.
+          {trip?.destination_city && <><strong>{trip.destination_city}</strong> · </>}
+          Built from your group's votes, then checked against real distances, opening times and budget.
         </p>
       </div>
 
@@ -296,6 +299,29 @@ export default function ItineraryPage() {
             )}
           </div>
 
+          {/* Planner check: validator warnings and quality stats */}
+          {(itinerary.warnings?.length > 0 || itinerary.attempts) && (
+            <div className="card" style={{ marginBottom: "1.5rem" }}>
+              <strong style={{ fontSize: "0.85rem" }}>
+                {itinerary.warnings?.length > 0 ? "⚠️ Planner notes" : "✅ Plan passed all checks"}
+              </strong>
+              {itinerary.km_per_day && Object.keys(itinerary.km_per_day).length > 0 && (
+                <p style={{ marginTop: "0.4rem", color: "var(--text-secondary)", fontSize: "0.8rem" }}>
+                  {Object.entries(itinerary.km_per_day)
+                    .sort(([a], [b]) => parseInt(a.replace("day", "")) - parseInt(b.replace("day", "")))
+                    .map(([d, km]) => `Day ${d.replace("day", "")}: ${km} km`)
+                    .join(" · ")}
+                  {itinerary.attempts ? ` · checked in ${itinerary.attempts} AI ${itinerary.attempts === 1 ? "attempt" : "attempts"}` : ""}
+                </p>
+              )}
+              {itinerary.warnings?.length > 0 && (
+                <ul style={{ margin: "0.5rem 0 0", paddingLeft: "1.1rem", color: "var(--text-secondary)", fontSize: "0.8rem", lineHeight: 1.6 }}>
+                  {itinerary.warnings.map((w, i) => <li key={i}>{w}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+
           {/* Timeline */}
           <div className="card" style={{ marginBottom: "1.5rem" }}>
             {Object.entries(itinerary.itinerary)
@@ -316,10 +342,10 @@ export default function ItineraryPage() {
                     <span className="day-count">
                       {placeCount} {placeCount === 1 ? "place" : "places"}
                     </span>
-                    {routeStats[dayKey] && (
+                    {(routeStats[dayKey] || itinerary.km_per_day?.[dayKey] != null) && (
                       <span className="route-distance-badge">
-                        📏 {routeStats[dayKey].totalKm} km
-                        {routeStats[dayKey].totalEstimatedMinutes > 0 && (
+                        📏 {routeStats[dayKey]?.totalKm ?? itinerary.km_per_day[dayKey]} km
+                        {routeStats[dayKey]?.totalEstimatedMinutes > 0 && (
                           <> · 🕐 ~{routeStats[dayKey].totalEstimatedMinutes} min</>
                         )}
                       </span>

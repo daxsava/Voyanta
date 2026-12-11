@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+.env
+**/.env
+.env.*
+!.env.example
+client/dist
+eval
+database
+server/tests
+.github
+.claude

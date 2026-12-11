@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# TravelMind — Start both servers
+# Voyanta — Start both servers
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo "✈️  Starting TravelMind..."
+echo "✈️  Starting Voyanta..."
 echo ""
 
 # Start Express backend in background

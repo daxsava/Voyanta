@@ -1,0 +1,3 @@
+// Vercel serverless entry: the whole Express app runs as one function.
+// vercel.json rewrites every /api/* request here; Express sees the original path.
+module.exports = require("../server/server.js");

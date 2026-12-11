@@ -1,5 +1,5 @@
 -- ============================================
--- TravelMind — Supabase PostgreSQL Schema
+-- Voyanta — Supabase PostgreSQL Schema
 -- ============================================
 
 -- Enable UUID extension

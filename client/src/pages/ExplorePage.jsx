@@ -22,6 +22,7 @@ export default function ExplorePage() {
 
   async function loadData() {
     setLoading(true);
+    let itinData = null;
     try {
       // Load trip info
       const { data: tripData } = await supabase
@@ -32,12 +33,12 @@ export default function ExplorePage() {
       setTrip(tripData);
 
       // Load itinerary places with place details
-      const { data: itinData } = await supabase
+      ({ data: itinData } = await supabase
         .from("itinerary")
         .select("*, places(name, category, latitude, longitude)")
         .eq("trip_id", tripId)
         .order("day_number")
-        .order("order");
+        .order("order"));
 
       if (itinData) {
         const mappedPlaces = itinData.map((item) => ({
@@ -76,8 +77,9 @@ export default function ExplorePage() {
           if (!dayGroups[day]) dayGroups[day] = [];
           dayGroups[day].push({
             name: item.places?.name || `Place #${item.place_id}`,
-            latitude: item.places?.lat,
-            longitude: item.places?.lng,
+            place_id: item.place_id,
+            latitude: item.places?.latitude,
+            longitude: item.places?.longitude,
           });
         });
 
@@ -104,7 +106,8 @@ export default function ExplorePage() {
     <>
       {/* Page Header */}
       <div className="page-header">
-        <h1>🗺️ Explore {trip.destination_city}</h1>
+        <div className="eyebrow">Map &amp; weather</div>
+        <h1>Explore {trip.destination_city}</h1>
         <p>Interactive map & live weather for your trip</p>
       </div>
 

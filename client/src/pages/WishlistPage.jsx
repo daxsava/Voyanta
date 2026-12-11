@@ -123,7 +123,8 @@ export default function WishlistPage() {
   return (
     <>
       <div className="page-header">
-        <h1>💜 Wishlist</h1>
+        <div className="eyebrow">Places to see</div>
+        <h1>Wishlist</h1>
         <p>Browse and add places for {trip?.destination_city}</p>
       </div>
 

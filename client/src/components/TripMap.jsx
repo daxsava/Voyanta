@@ -1,3 +1,4 @@
+/* global google -- loaded at runtime by the Google Maps script */
 import { useState, useCallback, useEffect, useRef } from "react";
 import {
   APIProvider,

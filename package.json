@@ -1,0 +1,20 @@
+{
+  "name": "voyanta",
+  "private": true,
+  "description": "Repo-wide tooling: linting and formatting for server, client and eval",
+  "scripts": {
+    "lint": "eslint server client/src eval",
+    "format": "prettier --write server client/src eval",
+    "format:check": "prettier --check server client/src eval",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^15.15.0",
+    "prettier": "^3.10.2"
+  }
+}

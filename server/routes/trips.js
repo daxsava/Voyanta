@@ -1,22 +1,21 @@
 const express = require("express");
 const router = express.Router();
 const supabase = require("../config/supabaseClient");
+const { requireTripAdmin, fromParam } = require("../middleware/tripAccess");
+const { validate } = require("../middleware/validate");
+const { schemas } = require("../validation/schemas");
+const { sendServerError } = require("../utils/http");
 
-// PUT /api/trips/:id — update trip details
-router.put("/:id", async (req, res) => {
+// PUT /api/trips/:id — update trip details (admin/creator only)
+router.put("/:id", requireTripAdmin(fromParam("id")), validate(schemas.updateTrip), async (req, res) => {
+  const db = req.db || supabase;
   try {
-    const { id } = req.params;
     const { title, destination_city, days, budget } = req.body;
 
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from("trips")
-      .update({
-        title,
-        destination_city,
-        days: Number(days),
-        budget: budget ? Number(budget) : null,
-      })
-      .eq("id", id)
+      .update({ title, destination_city, days, budget: budget ?? null })
+      .eq("id", req.params.id)
       .select()
       .single();
 
@@ -24,27 +23,25 @@ router.put("/:id", async (req, res) => {
     res.json(data);
   } catch (err) {
     console.error("Trip update error:", err.message);
-    res.status(500).json({ error: "Failed to update trip", detail: err.message });
+    sendServerError(res, "Failed to update trip", err);
   }
 });
 
-// DELETE /api/trips/:id — delete trip and all related data
-router.delete("/:id", async (req, res) => {
+// DELETE /api/trips/:id — delete trip (admin/creator only).
+// Related rows (members, votes, wishlist, itinerary, expenses) go via ON DELETE CASCADE.
+router.delete("/:id", requireTripAdmin(fromParam("id")), async (req, res) => {
+  const db = req.db || supabase;
   try {
-    const { id } = req.params;
+    const { data, error } = await db.from("trips").delete().eq("id", req.params.id).select("id");
 
-    // Delete related data first
-    await supabase.from("itinerary").delete().eq("trip_id", id);
-    await supabase.from("expenses").delete().eq("trip_id", id);
-    await supabase.from("votes").delete().eq("trip_id", id);
-    await supabase.from("wishlist").delete().eq("trip_id", id);
-    await supabase.from("trip_members").delete().eq("trip_id", id);
-    await supabase.from("trips").delete().eq("id", id);
-
+    if (error) throw error;
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: "Trip not found" });
+    }
     res.json({ success: true });
   } catch (err) {
     console.error("Trip delete error:", err.message);
-    res.status(500).json({ error: "Failed to delete trip", detail: err.message });
+    sendServerError(res, "Failed to delete trip", err);
   }
 });
 
